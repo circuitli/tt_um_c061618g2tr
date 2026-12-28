@@ -2,3 +2,7 @@
 	path = deps/ttihp27a
 	url = https://github.com/circuitli/ttihp27a
 	branch = main
+[submodule "deps/c061618g2tr"]
+	path = deps/c061618g2tr
+	url = https://github.com/circuitli/c061618g2tr
+	branch = main
