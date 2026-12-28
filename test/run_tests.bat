@@ -1,1 +1,1 @@
-../deps/c061618g2/test/run_tests.bat
+../deps/c061618g2tr/test/run_tests.bat
