@@ -1,1 +1,1 @@
-../../deps/c061618g2/pdn_cfg.tcl
+../../deps/c061618g2tr/openlane/c061618g2/pdn_cfg.tcl
