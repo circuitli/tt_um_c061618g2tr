@@ -1,1 +1,1 @@
-../deps/c061618g2tr/src/extra_config.tcl
+../shuttle/src/extra_config.tcl

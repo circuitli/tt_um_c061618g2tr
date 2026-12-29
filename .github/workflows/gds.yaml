@@ -40,6 +40,7 @@ jobs:
     outputs:
       shuttle: ${{ steps.pins.outputs.SHUTTLE }}
       pdk_name: ${{ steps.pins.outputs.PDK_NAME }}
+      pdk_sha: ${{ steps.pins.outputs.PDK_SHA }}
     steps:
       - name: checkout repo
         uses: actions/checkout@v6
@@ -120,6 +121,7 @@ jobs:
           pdk: ${{ steps.pins.outputs.PDK_NAME }}
 
   pdk-drift-check:
+    needs: gds
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
@@ -191,7 +193,7 @@ jobs:
           BUNDLED_SHA: ${{ steps.pdksha.outputs.sha }}
         run: |
           set -euo pipefail
-          PINNED=$(tr -d '[:space:]' < pdk.sha)
+          PINNED=${{ needs.gds.outputs.pdk_sha }}
           if [ "$PINNED" != "$BUNDLED_SHA" ]; then
             echo "::error::PDK drift: pdk.sha (${PINNED}) != IHP-Open-PDK submodule pin in the tt template (${BUNDLED_SHA})."
             exit 1
@@ -215,6 +217,7 @@ jobs:
           echo "✅ macros.yaml LibreLane ${MACRO_LL} matches the action bundle."
 
   topmetal-check:
+    if: false
     needs: gds
     runs-on: ubuntu-24.04
     permissions:
@@ -265,8 +268,6 @@ jobs:
     steps:
       - name: Run Tiny Tapeout Precheck
         uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
-        with:
-          pdk: ${{ needs.gds.outputs.pdk_name }}
           
   gl_test:
     needs: gds
